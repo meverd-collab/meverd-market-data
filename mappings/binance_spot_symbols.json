@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "source": "Binance Spot exchangeInfo verified mappings",
+  "updated_at_utc": null,
+  "symbols": [],
+  "note": "Populate only with explicitly verified source-to-Binance Spot symbol mappings. Do not infer ambiguous matches."
+}
