@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/meverd-collab/meverd-market-data/schemas/watchlist.schema.json",
+  "title": "MEVERD Source Watchlist Row",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "Symbol",
+    "Exchange"
+  ],
+  "properties": {
+    "Symbol": {
+      "type": "string",
+      "minLength": 1
+    },
+    "Exchange": {
+      "type": "string",
+      "minLength": 1
+    }
+  }
+}
