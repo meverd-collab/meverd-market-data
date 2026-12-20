@@ -1,0 +1,9 @@
+[project]
+name = "meverd-market-data"
+version = "0.1.0"
+description = "Manual Binance Spot OHLCV data synchronization for MEVERD"
+requires-python = ">=3.10"
+dependencies = []
+
+[tool.ruff]
+line-length = 100
