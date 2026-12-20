@@ -28,14 +28,6 @@ FIELDS = [
     "symbol", "timeframe", "open_time", "open", "high", "low",
     "close", "volume", "close_time",
 ]
-INTERVAL_MS = {
-    "4h": 4 * 60 * 60 * 1000,
-    "8h": 8 * 60 * 60 * 1000,
-    "12h": 12 * 60 * 60 * 1000,
-    "1d": 24 * 60 * 60 * 1000,
-}
-
-
 class BinanceError(RuntimeError):
     pass
 
@@ -81,6 +73,16 @@ def request_json(path: str, params: dict[str, Any] | None = None) -> Any:
 def server_time_ms() -> int:
     payload = request_json("/api/v3/time")
     return int(payload["serverTime"])
+
+
+def validate_spot_symbol(symbol: str) -> None:
+    payload = request_json("/api/v3/exchangeInfo", {"symbol": symbol})
+    symbols = payload.get("symbols", []) if isinstance(payload, dict) else []
+    if len(symbols) != 1 or symbols[0].get("symbol") != symbol:
+        raise BinanceError(f"{symbol} is not a recognized Binance Spot symbol")
+    market = symbols[0]
+    if market.get("status") != "TRADING" or market.get("isSpotTradingAllowed") is False:
+        raise BinanceError(f"{symbol} is not currently enabled for Binance Spot trading")
 
 
 def fetch_klines(symbol: str, interval: str, **params: Any) -> list[list[Any]]:
@@ -158,7 +160,7 @@ def read_existing(path: Path, symbol: str, timeframe: str) -> list[dict[str, str
 def fetch_initial(symbol: str, timeframe: str, now_ms: int) -> list[dict[str, str]]:
     collected: dict[int, dict[str, str]] = {}
     end_time = now_ms
-    for _ in range((MAX_CANDLES + LIMIT - 1) // LIMIT):
+    for _ in range((MAX_CANDLES + LIMIT) // LIMIT):
         page = fetch_klines(symbol, timeframe, endTime=end_time)
         if not page:
             break
@@ -226,6 +228,7 @@ def sync_one(
     source_symbol: str, source_exchange: str, binance_symbol: str,
     timeframe: str, now_ms: int,
 ) -> dict[str, Any]:
+    validate_spot_symbol(binance_symbol)
     path = ROOT / "market-data" / binance_symbol / f"{timeframe}.csv"
     existing = read_existing(path, binance_symbol, timeframe)
     if existing:
