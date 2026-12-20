@@ -1,0 +1,12 @@
+{
+  "enabled_timeframes": [
+    "4h",
+    "8h",
+    "12h",
+    "1d"
+  ],
+  "candles_per_symbol_timeframe": 4000,
+  "closed_candles_only": true,
+  "one_timeframe_per_scan_run": true,
+  "timestamp_timezone": "UTC"
+}
