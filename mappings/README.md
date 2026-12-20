@@ -1,5 +1,10 @@
-# Symbol mappings
+# Binance Spot symbol mapping file
 
-`binance_spot_symbols.json` will contain verified Binance Spot symbol availability and mapping metadata. Keep source symbols and exchange labels unchanged in the original watchlists. Do not infer a Binance mapping when a match cannot be verified.
+The JSON mapping file is intentionally empty until source watchlists are checked against Binance Spot market metadata. Do not guess mappings, particularly for annotated or ambiguous source symbols.
 
-The mapping dataset has not yet been populated.
+Each entry requires:
+- `source_exchange`: exact source exchange label as shown in the watchlist
+- `source_symbol`: original symbol as shown in the watchlist
+- `binance_symbol`: verified Binance Spot trading symbol (for example, a confirmed USDT pair)
+
+Matching is case-insensitive but otherwise exact. Keep original labels in the watchlist.
