@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/meverd-collab/meverd-market-data/schemas/symbol-mapping.schema.json",
+  "title": "Verified Binance Spot symbol mapping registry",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "source",
+    "updated_at_utc",
+    "symbols"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "source": {
+      "type": "string"
+    },
+    "updated_at_utc": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "symbols": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "source_exchange",
+          "source_symbol",
+          "binance_symbol"
+        ],
+        "properties": {
+          "source_exchange": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source_symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "binance_symbol": {
+            "type": "string",
+            "pattern": "^[A-Z0-9]+$"
+          }
+        }
+      }
+    },
+    "note": {
+      "type": "string"
+    }
+  }
+}
