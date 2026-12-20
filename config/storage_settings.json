@@ -1,0 +1,17 @@
+{
+  "format": "csv",
+  "layout": "market-data/{BINANCE_SYMBOL}/{TIMEFRAME}.csv",
+  "max_rows_per_file": 4000,
+  "unique_key": [
+    "symbol",
+    "timeframe",
+    "open_time"
+  ],
+  "update_mode": "incremental",
+  "commit_batching": true,
+  "repository_size_alerts_mb": {
+    "warning": 500,
+    "critical": 800
+  },
+  "history_rewrite_requires_backup_and_explicit_approval": true
+}
