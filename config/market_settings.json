@@ -1,0 +1,8 @@
+{
+  "source": "binance",
+  "market_type": "spot",
+  "base_url": "https://api.binance.com",
+  "symbol_mapping_file": "mappings/binance_spot_symbols.json",
+  "preserve_original_watchlist_symbol": true,
+  "preserve_source_exchange": true
+}
