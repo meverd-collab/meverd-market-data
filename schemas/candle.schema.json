@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/meverd-collab/meverd-market-data/schemas/candle.schema.json",
+  "title": "MEVERD OHLCV Candle",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "symbol",
+    "timeframe",
+    "open_time",
+    "open",
+    "high",
+    "low",
+    "close",
+    "volume",
+    "close_time"
+  ],
+  "properties": {
+    "symbol": {
+      "type": "string",
+      "minLength": 1
+    },
+    "timeframe": {
+      "type": "string",
+      "enum": [
+        "4h",
+        "8h",
+        "12h",
+        "1d"
+      ]
+    },
+    "open_time": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "open": {
+      "type": "string",
+      "pattern": "^[0-9]+(\\.[0-9]+)?$"
+    },
+    "high": {
+      "type": "string",
+      "pattern": "^[0-9]+(\\.[0-9]+)?$"
+    },
+    "low": {
+      "type": "string",
+      "pattern": "^[0-9]+(\\.[0-9]+)?$"
+    },
+    "close": {
+      "type": "string",
+      "pattern": "^[0-9]+(\\.[0-9]+)?$"
+    },
+    "volume": {
+      "type": "string",
+      "pattern": "^[0-9]+(\\.[0-9]+)?$"
+    },
+    "close_time": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}
