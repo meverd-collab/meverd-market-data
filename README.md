@@ -38,6 +38,10 @@ Repository-size monitoring thresholds:
 
 History rewriting or repository rebuilding requires a verified backup and explicit approval.
 
+## Manual candle synchronization
+
+A manually invoked Binance Spot downloader is available at `scripts/sync_market_data.py`. Usage and mapping requirements are documented in `docs/binance-candle-sync.md`. The downloader validates each mapped symbol against Binance Spot market metadata, fetches up to 4,000 latest closed candles, updates existing files incrementally, and writes `reports/update_status.json`.
+
 ## Status
 
-Foundation setup only. Watchlist contents, mappings, candle data, and automated update workflows are not yet populated or enabled.
+Repository foundation and manual downloader code are present. Source watchlists and verified symbol mappings are not yet populated. No live sync has been run, and no scheduled workflow or GitHub Actions workflow is enabled.
